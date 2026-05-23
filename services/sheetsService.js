@@ -203,6 +203,14 @@ function formatContactTime(sessionData) {
   return choiceLabel(CONTACT_TIME_LABELS[l], contactTime);
 }
 
+function getServiceAccountCredentials() {
+  const raw = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
+  if (!raw) {
+    throw new Error('GOOGLE_SERVICE_ACCOUNT_JSON is not set');
+  }
+  return JSON.parse(raw);
+}
+
 function buildRow(sessionData) {
   return [
     new Date().toISOString(),
@@ -230,7 +238,7 @@ function buildRow(sessionData) {
 async function logLead(sessionData) {
   try {
     const auth = new google.auth.GoogleAuth({
-      keyFile: process.env.GOOGLE_SERVICE_ACCOUNT_KEY_PATH,
+      credentials: getServiceAccountCredentials(),
       scopes: SCOPES,
     });
 
