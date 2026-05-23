@@ -208,7 +208,9 @@ function getServiceAccountCredentials() {
   if (!raw) {
     throw new Error('GOOGLE_SERVICE_ACCOUNT_JSON is not set');
   }
-  return JSON.parse(raw);
+  const parsed = JSON.parse(raw);
+  parsed.private_key = parsed.private_key.replace(/\\n/g, '\n');
+  return parsed;
 }
 
 function buildRow(sessionData) {
