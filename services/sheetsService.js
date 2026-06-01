@@ -234,6 +234,7 @@ function buildRow(sessionData) {
     formatContactTime(sessionData),
     formatScore(sessionData.score),
     'New Lead',
+    na(sessionData.freeTextMessage),
   ];
 }
 
@@ -249,7 +250,7 @@ async function logLead(sessionData) {
 
     await sheets.spreadsheets.values.append({
       spreadsheetId,
-      range: 'Sheet1!A:S',
+      range: 'Sheet1!A:T',
       valueInputOption: 'USER_ENTERED',
       insertDataOption: 'INSERT_ROWS',
       requestBody: {
