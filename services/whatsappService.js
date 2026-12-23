@@ -31,12 +31,11 @@ async function sendWhatsAppMessage(to, message) {
       { headers: getHeaders() }
     );
 
-    const preview = (message || '').slice(0, 60);
-    console.log(`[SENT] to: ${to} | message: ${preview}`);
+    console.log('[SENT] Message sent');
     return true;
   } catch (error) {
-    const errorBody = error.response?.data ?? error.message;
-    console.error('[SENT] Failed:', errorBody);
+    const errorMsg = error.response?.data?.error?.message || error.message;
+    console.error('[SENT] Failed:', errorMsg);
     return false;
   }
 }
@@ -53,21 +52,21 @@ async function markAsRead(messageId) {
       { headers: getHeaders() }
     );
 
-    console.log(`[READ] message_id: ${messageId}`);
+    console.log('[READ] Message marked as read');
     return true;
   } catch (error) {
-    const errorBody = error.response?.data ?? error.message;
-    console.error(`[READ] Failed for message_id ${messageId}:`, errorBody);
+    const errorMsg = error.response?.data?.error?.message || error.message;
+    console.error('[READ] Failed:', errorMsg);
     return false;
   }
 }
 
-async function sendTypingIndicator(to) {
+async function sendTypingIndicator(_to) {
   try {
     await new Promise((resolve) => setTimeout(resolve, 1500));
     return true;
   } catch (error) {
-    console.error(`[TYPING] Failed for ${to}:`, error.message);
+    console.error('[TYPING] Failed:', error.message);
     return false;
   }
 }

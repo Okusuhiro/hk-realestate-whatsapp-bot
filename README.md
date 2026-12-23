@@ -10,10 +10,11 @@ Copy `.env.example` values into a local `.env` file, or set the same variables i
 |----------|-------------|------------------|
 | `PHONE_NUMBER_ID` | WhatsApp Cloud API phone number ID used to send messages | [Meta Developer Dashboard](https://developers.facebook.com/) → Your App → **WhatsApp** → **API Setup** → *Phone number ID* |
 | `ACCESS_TOKEN` | Permanent or long-lived access token for the WhatsApp Cloud API | Meta Developer Dashboard → **WhatsApp** → **API Setup** → *Temporary* token (dev) or generate a **System User** token in Business Settings for production |
-| `VERIFY_TOKEN` | A secret string you choose; Meta sends this back during webhook verification | Create any strong random string (e.g. `myrealestatebot2026`). Must match exactly what you enter in the Meta webhook configuration |
+| `VERIFY_TOKEN` | A secret string you choose; Meta sends this back during webhook verification | Create any strong random string (e.g. `choose-a-long-random-string`). Generate a strong random token and never commit the real one. Must match exactly what you enter in the Meta webhook configuration |
+| `WHATSAPP_APP_SECRET` | Meta App Secret used to verify `X-Hub-Signature-256` on incoming webhook POSTs | Meta App Dashboard → **App Settings** → **Basic** → **App Secret**. Webhook POST requests are rejected (`403`) if this is not set |
 | `WHATSAPP_BUSINESS_ACCOUNT_ID` | Your WhatsApp Business Account (WABA) ID | Meta Developer Dashboard → **WhatsApp** → **API Setup** → *WhatsApp Business Account ID* |
 | `GOOGLE_SHEET_ID` | ID of the Google Sheet where leads are appended | Google Sheets URL: `https://docs.google.com/spreadsheets/d/{SHEET_ID}/edit` |
-| `GOOGLE_SERVICE_ACCOUNT_KEY_PATH` | Filesystem path to the Google service account JSON key file | [Google Cloud Console](https://console.cloud.google.com/) → **IAM & Admin** → **Service Accounts** → Create key (JSON). Share the Sheet with the service account `client_email` as **Editor** |
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | Full JSON contents of the Google service account key | [Google Cloud Console](https://console.cloud.google.com/) → **IAM & Admin** → **Service Accounts** → Create key (JSON), then paste the JSON string. Share the Sheet with the service account `client_email` as **Editor** |
 | `PORT` | HTTP port (optional locally) | Railway sets this automatically in production. Defaults to `3000` locally |
 
 ## Local Development
@@ -26,7 +27,7 @@ Copy `.env.example` values into a local `.env` file, or set the same variables i
 
 2. **Configure environment**
 
-   Create a `.env` file in the project root with all variables listed above. Place your Google service account JSON at the path specified by `GOOGLE_SERVICE_ACCOUNT_KEY_PATH` (e.g. `./google-service-account.json`).
+   Create a `.env` file in the project root with all variables listed above. Set `GOOGLE_SERVICE_ACCOUNT_JSON` to your Google service account JSON string.
 
 3. **Run the dev server**
 
@@ -69,11 +70,7 @@ git push -u origin main
 
 In Railway: **Project** → your service → **Variables**. Add every variable from the table above (except `PORT`, which Railway provides).
 
-For the Google service account on Railway, either:
-
-- Upload the JSON key during build (not recommended in repo), or
-- Set `GOOGLE_SERVICE_ACCOUNT_KEY_PATH` to a path and add the key file via Railway volume / build step, or
-- Refactor to read credentials from a single `GOOGLE_SERVICE_ACCOUNT_JSON` env var (optional future improvement).
+For the Google service account on Railway, set `GOOGLE_SERVICE_ACCOUNT_JSON` to the contents of your service account JSON key file (never commit the JSON file to the repo).
 
 Ensure the Sheet is shared with the service account email.
 

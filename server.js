@@ -6,7 +6,15 @@ const webhookRoutes = require('./routes/webhook');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
+app.set('trust proxy', 1);
+
+app.use(
+  express.json({
+    verify: (req, _res, buf) => {
+      req.rawBody = buf;
+    },
+  })
+);
 
 app.get('/health', (req, res) => {
   res.status(200).json({
@@ -17,4 +25,8 @@ app.get('/health', (req, res) => {
 
 app.use('/webhook', webhookRoutes);
 
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+
+module.exports = app;

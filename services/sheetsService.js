@@ -251,16 +251,16 @@ async function logLead(sessionData) {
     await sheets.spreadsheets.values.append({
       spreadsheetId,
       range: 'Sheet1!A:T',
-      valueInputOption: 'USER_ENTERED',
+      valueInputOption: 'RAW',
       insertDataOption: 'INSERT_ROWS',
       requestBody: {
         values: [buildRow(sessionData)],
       },
     });
 
-    console.log(`[SHEET] Lead logged for: ${sessionData.phone || sessionData.from}`);
+    console.log('[SHEET] Lead logged');
   } catch (error) {
-    console.error('[SHEET] Error logging lead:', error);
+    console.error('[SHEET] Error logging lead:', error.message);
   }
 }
 
